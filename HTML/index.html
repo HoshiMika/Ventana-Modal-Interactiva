@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Declaración del tipo de documento como HTML5 -->
+<html lang="es">
+<!-- Apertura del elemento raíz HTML con especificación de idioma español -->
+
+<head>
+    <!-- Sección de metadatos e información para el navegador -->
+    <meta charset="UTF-8">
+    <!-- Especifica la codificación de caracteres como UTF-8 (incluye caracteres en español) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Configura la visualización en dispositivos móviles (viewport responsive) -->
+    <title>Términos y Condiciones - Soporte Técnico</title>
+    <!-- Título de la página que aparece en la pestaña del navegador -->
+    <link rel="stylesheet" href="/CSS/style.css">
+    <!-- Enlace al archivo CSS externo para los estilos de la página -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Enlace a la librería Font Awesome para usar iconos -->
+    
+</head>
+<!-- Fin de la sección head -->
+
+<body>
+    <!-- Comienza el contenido visible de la página web -->
+    <div class="container">
+        <!-- Contenedor principal para agrupar elementos y aplicar estilos -->
+        <div class="logo">
+            <!-- Contenedor para el logo o elemento de identificación -->
+            <div class="support-icon">
+                <!-- Contenedor para el icono de soporte -->
+                <i class="fas fa-headset"></i>
+                <!-- Icono de auriculares (soporte) de Font Awesome -->
+            </div>
+            <h1>Soporte Técnico Premium</h1>
+            <!-- Título principal de la página -->
+        </div>
+        
+        <p>Bienvenido a nuestro servicio de soporte técnico. Para brindarte el mejor servicio, es necesario que aceptes nuestros términos y condiciones.</p>
+        <!-- Párrafo descriptivo introductorio -->
+        
+        <p>Nuestro equipo de expertos está listo para ayudarte con cualquier problema técnico que puedas tener con tus dispositivos, software o conectividad.</p>
+        <!-- Segundo párrafo descriptivo -->
+        
+        <button id="abrirModalBtn" class="btn">
+            <!-- Botón con ID para manipulación con JavaScript y clase para estilos -->
+            <i class="fas fa-file-alt"></i> Ver Términos y Condiciones
+            <!-- Icono de documento y texto del botón -->
+        </button>
+    </div>
+
+    <!-- Ventana Modal -->
+    <div id="modalOverlay" class="overlay">
+        <!-- Contenedor del modal (fondo oscuro semitransparente) con ID y clase -->
+        <div class="modal">
+            <!-- Contenedor del contenido del modal -->
+            <h2>Términos y Condiciones de Soporte Técnico</h2>
+            <!-- Título del modal -->
+            
+            <div class="modal-content">
+                <!-- Contenedor para el contenido textual del modal -->
+                <h3>1. Alcance del Servicio</h3>
+                <!-- Subtítulo para la primera sección de términos -->
+                <p>Nuestro servicio de soporte técnico cubre asistencia remota para resolver problemas relacionados con software, hardware, conectividad de red y configuración de dispositivos. El servicio se presta de lunes a viernes de 8:00 a 18:00 y sábados de 9:00 a 14:00.</p>
+                <!-- Párrafo con detalles del alcance del servicio -->
+                
+                <h3>2. Responsabilidades del Usuario</h3>
+                <!-- Subtítulo para la segunda sección de términos -->
+                <p>El usuario debe:</p>
+                <!-- Texto introductorio -->
+                <ul>
+                    <!-- Lista no ordenada -->
+                    <li>Proporcionar información veraz y completa sobre el problema técnico</li>
+                    <!-- Elemento de lista -->
+                    <li>Seguir las instrucciones proporcionadas por el técnico</li>
+                    <!-- Elemento de lista -->
+                    <li>Realizar copias de seguridad de sus datos antes de cualquier intervención</li>
+                    <!-- Elemento de lista -->
+                    <li>Contar con los permisos necesarios para realizar cambios en el equipo</li>
+                    <!-- Elemento de lista -->
+                </ul>
+                
+                <h3>3. Limitaciones de Responsabilidad</h3>
+                <!-- Subtítulo para la tercera sección de términos -->
+                <p>No nos hacemos responsables por:</p>
+                <!-- Texto introductorio -->
+                <ul>
+                    <!-- Lista no ordenada -->
+                    <li>Pérdida de datos durante el proceso de soporte</li>
+                    <!-- Elemento de lista -->
+                    <li>Daños preexistentes en el equipo</li>
+                    <!-- Elemento de lista -->
+                    <li>Problemas derivados de software no autorizado o malware</li>
+                    <!-- Elemento de lista -->
+                    <li>Interrupciones causadas por factores externos (cortes de energía, problemas de conexión)</li>
+                    <!-- Elemento de lista -->
+                </ul>
+                
+                <h3>4. Tiempos de Respuesta</h3>
+                <!-- Subtítulo para la cuarta sección de términos -->
+                <p>Nos comprometemos a responder las solicitudes de soporte en un plazo máximo de 4 horas durante el horario de servicio. La resolución del problema dependerá de su complejidad y disponibilidad de recursos.</p>
+                <!-- Párrafo con información sobre tiempos de respuesta -->
+                
+                <h3>5. Confidencialidad</h3>
+                <!-- Subtítulo para la quinta sección de términos -->
+                <p>Toda información proporcionada por el usuario durante el proceso de soporte será tratada con confidencialidad y no será compartida con terceros, excepto cuando sea requerido por ley.</p>
+                <!-- Párrafo sobre políticas de confidencialidad -->
+                
+                <h3>6. Software y Licencias</h3>
+                <!-- Subtítulo para la sexta sección de términos -->
+                <p>El usuario es responsable de contar con las licencias adecuadas para el software instalado en sus equipos. No instalaremos software sin licencia ni ayudaremos a eludir medidas de protección de copyright.</p>
+                <!-- Párrafo sobre políticas de software y licencias -->
+                
+                <div class="terms-checkbox">
+                    <!-- Contenedor para el checkbox de aceptación de términos -->
+                    <input type="checkbox" id="acceptTerms">
+                    <!-- Checkbox con ID para manipulación con JavaScript -->
+                    <label for="acceptTerms">He leído y acepto los términos y condiciones</label>
+                    <!-- Etiqueta asociada al checkbox -->
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <!-- Contenedor para los botones de acción del modal -->
+                <button id="cerrarModalBtn">
+                    <!-- Botón para cerrar el modal con ID para manipulación con JavaScript -->
+                    <i class="fas fa-times"></i> Cerrar
+                    <!-- Icono de "X" (cerrar) y texto -->
+                </button>
+                <button id="aceptarTerminosBtn">
+                    <!-- Botón para aceptar términos con ID para manipulación con JavaScript -->
+                    <i class="fas fa-check"></i> Aceptar Términos
+                    <!-- Icono de check (aceptar) y texto -->
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="/JAVASCRIPT/script.js"></script>
+    <!-- Enlace al archivo JavaScript externo para la funcionalidad interactiva -->
+</body>
+<!-- Fin del contenido visible de la página -->
+
+</html>
+<!-- Fin del documento HTML -->

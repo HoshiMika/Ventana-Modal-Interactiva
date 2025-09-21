@@ -1,0 +1,422 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* 
+   Reset CSS:
+   - Elimina todos los márgenes y rellenos por defecto de todos los elementos
+   - Establece el modelo de caja para que el padding y border se incluyan en el ancho/alto
+   - Define una familia de fuentes consistente para todos los elementos
+*/
+
+body {
+    background: linear-gradient(135deg, #0066a1 0%, #003b5c 100%);
+    color: #2c3e50;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+/* 
+   Estilos del body:
+   - Fondo con gradiente azul en diagonal (135deg)
+   - Color de texto gris oscuro (#2c3e50)
+   - Interlineado de 1.6 para mejor legibilidad
+   - Altura mínima de 100% del viewport (vh)
+   - Usa flexbox para centrar contenido vertical y horizontalmente
+   - Relleno interno de 20px en todos los lados
+*/
+
+.container {
+    max-width: 800px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    text-align: center;
+}
+/* 
+   Contenedor principal:
+   - Ancho máximo de 800px
+   - Fondo blanco
+   - Bordes redondeados de 10px
+   - Sombra suave con desplazamiento en Y de 10px y desenfoque de 30px
+   - Relleno interno de 30px
+   - Texto centrado
+*/
+
+h1 {
+    color: #0066a1;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+}
+/* 
+   Estilos para encabezados h1:
+   - Color azul (#0066a1)
+   - Margen inferior de 20px
+   - Tamaño de fuente de 2.5rem (40px si el root es 16px)
+*/
+
+p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+/* 
+   Estilos para párrafos:
+   - Margen inferior de 25px
+   - Tamaño de fuente ligeramente aumentado (1.1rem)
+   - Interlineado de 1.8 para mejor legibilidad
+*/
+
+.btn {
+    background-color: #0066a1;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+/* 
+   Estilos para botones:
+   - Fondo azul (#0066a1) y texto blanco
+   - Sin borde
+   - Relleno de 15px vertical y 30px horizontal
+   - Tamaño de fuente de 18px
+   - Bordes redondeados de 5px
+   - Cursor tipo pointer al pasar sobre el botón
+   - Transiciones suaves para color de fondo y transformaciones
+   - Diseño flex para alinear icono y texto
+   - Espacio de 10px entre elementos flex (icono y texto)
+   - Margen superior de 10px
+*/
+
+.btn:hover {
+    background-color: #004d7a;
+    transform: translateY(-2px);
+}
+/* 
+   Efectos hover para botones:
+   - Cambia color de fondo a azul más oscuro (#004d7a)
+   - Desplaza el botón 2px hacia arriba (efecto de elevación)
+*/
+
+/* Estilos para la ventana modal */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+    padding: 20px;
+}
+/* 
+   Fondo oscuro semitransparente del modal:
+   - Posicionamiento fijo para cubrir toda la pantalla
+   - Cubre todo el ancho y alto de la ventana
+   - Fondo negro con 70% de opacidad (rgba)
+   - Oculto por defecto (display: none)
+   - Centrado con flexbox
+   - Alto z-index (1000) para estar sobre otros elementos
+   - Animación de entrada (fadeIn) de 0.3 segundos
+   - Relleno de 20px para evitar que el modal toque los bordes en móviles
+*/
+
+.modal {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    max-width: 700px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideIn 0.3s ease;
+}
+/* 
+   Ventana modal:
+   - Fondo blanco
+   - Relleno interno de 30px
+   - Bordes redondeados de 10px
+   - Sombra suave
+   - Ancho máximo de 700px pero 100% del contenedor
+   - Altura máxima del 80% del viewport
+   - Scroll vertical si el contenido excede la altura
+   - Posición relativa para contener elementos absolutos internos
+   - Animación de entrada (slideIn) de 0.3 segundos
+*/
+
+.modal h2 {
+    color: #0066a1;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 2rem;
+    border-bottom: 2px solid #ffcc00;
+    padding-bottom: 10px;
+}
+/* 
+   Título del modal:
+   - Color azul (#0066a1)
+   - Sin margen superior
+   - Margen inferior de 20px
+   - Texto centrado
+   - Tamaño de fuente de 2rem (32px)
+   - Borde inferior amarillo de 2px
+   - Relleno inferior de 10px para separar el borde del texto
+*/
+
+.modal-content {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    text-align: left;
+}
+/* 
+   Contenido del modal:
+   - Margen inferior de 20px
+   - Interlineado de 1.6
+   - Alineación de texto a la izquierda
+*/
+
+.modal-content h3 {
+    color: #003b5c;
+    margin: 20px 0 10px;
+    font-size: 1.3rem;
+}
+/* 
+   Subtítulos dentro del modal:
+   - Color azul oscuro (#003b5c)
+   - Margen: 20px arriba, 0 derecha/izquierda, 10px abajo
+   - Tamaño de fuente de 1.3rem
+*/
+
+.modal-content p {
+    margin-bottom: 15px;
+}
+/* 
+   Párrafos dentro del modal:
+   - Margen inferior reducido a 15px (sobrescribe el estilo general)
+*/
+
+.modal-content ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+/* 
+   Listas dentro del modal:
+   - Margen izquierdo de 20px para sangría
+   - Margen inferior de 15px
+*/
+
+.modal-content li {
+    margin-bottom: 8px;
+}
+/* 
+   Elementos de lista dentro del modal:
+   - Margen inferior de 8px para separación entre items
+*/
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+/* 
+   Contenedor de botones del modal:
+   - Diseño flex para alinear botones
+   - Espacio distribuido entre los botones
+   - Margen superior de 25px
+   - Permite que los botones se envuelvan en pantallas pequeñas
+   - Espacio de 10px entre elementos
+*/
+
+#aceptarTerminosBtn {
+    background-color: #0066a1;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+/* 
+   Botón "Aceptar Términos":
+   - Estilos específicos para este botón (selector por ID)
+   - Fondo azul, texto blanco
+   - Relleno de 12px vertical y 25px horizontal
+   - Tamaño de fuente 16px
+   - Bordes redondeados de 5px
+   - Cursor pointer
+   - Transición suave para color de fondo
+   - Diseño flex para alinear icono y texto
+   - Espacio de 8px entre icono y texto
+*/
+
+#aceptarTerminosBtn:hover {
+    background-color: #004d7a;
+}
+/* 
+   Efecto hover para botón Aceptar:
+   - Cambia color de fondo a azul más oscuro
+*/
+
+#cerrarModalBtn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+/* 
+   Botón "Cerrar":
+   - Fondo rojo (#e74c3c), texto blanco
+   - Mismas propiedades de tamaño y estilo que el botón Aceptar
+   - Diseño flex para alinear icono y texto
+*/
+
+#cerrarModalBtn:hover {
+    background-color: #c0392b;
+}
+/* 
+   Efecto hover para botón Cerrar:
+   - Cambia color de fondo a rojo más oscuro
+*/
+
+.visible {
+    display: flex !important;
+}
+/* 
+   Clase para mostrar el modal:
+   - Cambia display a flex (sobrescribiendo el "none" por defecto)
+   - !important asegura que prevalezca sobre otros estilos
+*/
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* 
+   Animación de fundido de entrada:
+   - Desde opacidad 0 (completamente transparente)
+   - Hasta opacidad 1 (completamente opaco)
+*/
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+/* 
+   Animación de deslizamiento desde arriba:
+   - Comienza 50px más arriba y transparente
+   - Termina en posición normal y completamente opaco
+*/
+
+.terms-checkbox {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* 
+   Contenedor del checkbox:
+   - Margen de 15px arriba/abajo
+   - Diseño flex para alinear horizontalmente
+   - Centrado vertical y horizontal
+*/
+
+.terms-checkbox input {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+}
+/* 
+   Checkbox:
+   - Margen derecho de 10px para separación con la etiqueta
+   - Tamaño personalizado de 18x18px
+*/
+
+.logo {
+    margin-bottom: 20px;
+    text-align: center;
+}
+/* 
+   Contenedor del logo:
+   - Margen inferior de 20px
+   - Contenido centrado
+*/
+
+.logo img {
+    max-width: 150px;
+}
+/* 
+   Imagen del logo:
+   - Ancho máximo de 150px (responsive)
+*/
+
+.support-icon {
+    font-size: 4rem;
+    color: #0066a1;
+    margin-bottom: 20px;
+}
+/* 
+   Icono de soporte:
+   - Tamaño grande (4rem = 64px)
+   - Color azul (#0066a1)
+   - Margen inferior de 20px
+*/
+
+@media (max-width: 600px) {
+    .modal-actions {
+        flex-direction: column;
+    }
+    
+    #aceptarTerminosBtn, #cerrarModalBtn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+}
+/* 
+   Media query para dispositivos móviles (hasta 600px):
+   - Los botones del modal se apilan verticalmente
+   - Botones ocupan el 100% del ancho con contenido centrado
+   - Reduce el padding del contenedor principal a 20px
+   - Reduce el tamaño de fuente de h1 a 2rem (32px)
+*/
